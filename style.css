@@ -1675,6 +1675,11 @@ a.channel-item:hover {
   flex-shrink: 0;
 }
 
+.channel-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
 .channel-wa {
   background: rgba(37, 211, 102, 0.16);
   color: var(--whatsapp-green);
