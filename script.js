@@ -421,135 +421,7 @@ function iniciarPortfolioModal() {
 }
 
 /* ==========================================================================
-   8. CARROSSEL DE DEPOIMENTOS
-   ========================================================================== */
-function iniciarCarrossel() {
-  const wrapper = document.getElementById('testimonials-carousel');
-  const track = document.getElementById('carousel-track');
-  const prevBtn = document.getElementById('carousel-prev');
-  const nextBtn = document.getElementById('carousel-next');
-  const dotsContainer = document.getElementById('carousel-dots');
-
-  if (!wrapper || !track) return;
-
-  const slides = Array.from(track.children);
-  let indiceAtual = 0;
-  let timerAutoPlay = null;
-  let inicioToqueX = 0;
-
-  const itensVisiveis = () => (window.innerWidth >= 1024 ? 2 : 1);
-  const maxIndice = () => Math.max(0, slides.length - itensVisiveis());
-
-  const renderizarDots = () => {
-    if (!dotsContainer) return;
-    dotsContainer.innerHTML = '';
-    const totalPosicoes = maxIndice() + 1;
-
-    for (let i = 0; i < totalPosicoes; i += 1) {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = `carousel-dot${i === indiceAtual ? ' active' : ''}`;
-      dot.setAttribute('aria-label', `Ir para depoimento ${i + 1}`);
-      dot.addEventListener('click', () => {
-        irPara(i);
-        reiniciarAutoPlay();
-      });
-      dotsContainer.appendChild(dot);
-    }
-  };
-
-  const atualizarPosicao = () => {
-    const limite = maxIndice();
-    if (indiceAtual > limite) indiceAtual = limite;
-    if (indiceAtual < 0) indiceAtual = 0;
-
-    const cardWidth = slides[0].getBoundingClientRect().width;
-    const estilo = window.getComputedStyle(slides[0]);
-    const margemDireita = parseFloat(estilo.marginRight) || 0;
-    const deslocamento = indiceAtual * (cardWidth + margemDireita);
-
-    track.style.transform = `translateX(-${deslocamento}px)`;
-
-    const dots = dotsContainer?.querySelectorAll('.carousel-dot') || [];
-    dots.forEach((dot, idx) => {
-      dot.classList.toggle('active', idx === indiceAtual);
-    });
-  };
-
-  const irPara = (novoIndice) => {
-    const limite = maxIndice();
-    if (novoIndice > limite) {
-      indiceAtual = 0;
-    } else if (novoIndice < 0) {
-      indiceAtual = limite;
-    } else {
-      indiceAtual = novoIndice;
-    }
-    atualizarPosicao();
-  };
-
-  const iniciarAutoPlay = () => {
-    pararAutoPlay();
-    timerAutoPlay = setInterval(() => irPara(indiceAtual + 1), 6000);
-  };
-
-  const pararAutoPlay = () => {
-    if (timerAutoPlay) clearInterval(timerAutoPlay);
-  };
-
-  const reiniciarAutoPlay = () => {
-    pararAutoPlay();
-    iniciarAutoPlay();
-  };
-
-  prevBtn?.addEventListener('click', () => {
-    irPara(indiceAtual - 1);
-    reiniciarAutoPlay();
-  });
-
-  nextBtn?.addEventListener('click', () => {
-    irPara(indiceAtual + 1);
-    reiniciarAutoPlay();
-  });
-
-  wrapper.addEventListener('mouseenter', pararAutoPlay);
-  wrapper.addEventListener('mouseleave', iniciarAutoPlay);
-
-  // Suporte a swipe em telas touch
-  track.addEventListener(
-    'touchstart',
-    (e) => {
-      inicioToqueX = e.changedTouches[0].clientX;
-      pararAutoPlay();
-    },
-    { passive: true }
-  );
-
-  track.addEventListener(
-    'touchend',
-    (e) => {
-      const fimToqueX = e.changedTouches[0].clientX;
-      const diff = inicioToqueX - fimToqueX;
-      if (Math.abs(diff) > 45) {
-        irPara(diff > 0 ? indiceAtual + 1 : indiceAtual - 1);
-      }
-      iniciarAutoPlay();
-    },
-    { passive: true }
-  );
-
-  window.addEventListener('resize', () => {
-    renderizarDots();
-    atualizarPosicao();
-  });
-
-  renderizarDots();
-  atualizarPosicao();
-  iniciarAutoPlay();
-}
-
-/* ==========================================================================
-   9. FAQ ACORDEÃO
+   8. FAQ ACORDEÃO
    ========================================================================== */
 function iniciarFaq() {
   const itens = document.querySelectorAll('.faq-item');
@@ -616,7 +488,6 @@ document.addEventListener('DOMContentLoaded', () => {
   iniciarLinksWhatsApp();
   iniciarCheckoutWhatsApp();
   iniciarPortfolioModal();
-  iniciarCarrossel();
   iniciarFaq();
   iniciarExtras();
 });
